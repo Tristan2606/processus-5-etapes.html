@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@600;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+
+  .process-container {
+    display: flex;
+    gap: 12px;
+    max-width: 1200px;
+    width: 100%;
+    perspective: 1000px;
+  }
+
+  .step-card {
+    position: relative;
+    flex: 1;
+    min-height: 320px;
+    border-radius: 20px;
+    padding: 32px 24px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .step-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    border-radius: 20px;
+  }
+
+  .step-card:hover {
+    flex: 2.5;
+    transform: translateY(-8px);
+    box-shadow: 0 24px 48px rgba(0,0,0,0.15);
+  }
+
+  .step-card:hover::before {
+    opacity: 1;
+  }
+
+  /* Step colors */
+  .step-1 {
+    background: linear-gradient(160deg, #1a365d 0%, #2c5282 100%);
+    color: #fff;
+  }
+  .step-1::before { background: linear-gradient(160deg, #1a365d 0%, #2b6cb0 100%); }
+
+  .step-2 {
+    background: linear-gradient(160deg, #22543d 0%, #276749 100%);
+    color: #fff;
+  }
+  .step-2::before { background: linear-gradient(160deg, #22543d 0%, #38a169 100%); }
+
+  .step-3 {
+    background: linear-gradient(160deg, #744210 0%, #975a16 100%);
+    color: #fff;
+  }
+  .step-3::before { background: linear-gradient(160deg, #744210 0%, #d69e2e 100%); }
+
+  .step-4 {
+    background: linear-gradient(160deg, #553c9a 0%, #6b46c1 100%);
+    color: #fff;
+  }
+  .step-4::before { background: linear-gradient(160deg, #553c9a 0%, #805ad5 100%); }
+
+  .step-5 {
+    background: linear-gradient(160deg, #9b2c2c 0%, #c53030 100%);
+    color: #fff;
+  }
+  .step-5::before { background: linear-gradient(160deg, #9b2c2c 0%, #e53e3e 100%); }
+
+  /* Step number */
+  .step-number {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 64px;
+    font-weight: 800;
+    opacity: 0.15;
+    line-height: 1;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .step-card:hover .step-number {
+    opacity: 0.25;
+    font-size: 80px;
+  }
+
+  /* Icon */
+  .step-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 16px;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .step-card:hover .step-icon {
+    width: 56px;
+    height: 56px;
+    font-size: 26px;
+    background: rgba(255,255,255,0.3);
+  }
+
+  /* Title */
+  .step-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .step-card:hover .step-title {
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  /* Description — hidden by default */
+  .step-description {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    color: rgba(255,255,255,0.85);
+  }
+
+  .step-card:hover .step-description {
+    opacity: 1;
+    max-height: 200px;
+    margin-top: 4px;
+  }
+
+  /* Connector line between cards */
+  .step-card:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 20px;
+    color: #a0aec0;
+    z-index: 10;
+    transition: all 0.5s ease;
+  }
+
+  .step-card:hover:not(:last-child)::after {
+    right: -20px;
+    color: #718096;
+  }
+
+  /* Tag / badge */
+  .step-tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.2);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    backdrop-filter: blur(4px);
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .process-container {
+      flex-direction: column;
+    }
+    .step-card {
+      min-height: 120px;
+    }
+    .step-card:hover {
+      flex: unset;
+      min-height: 260px;
+    }
+    .step-card:not(:last-child)::after {
+      content: '↓';
+      right: 50%;
+      top: unset;
+      bottom: -18px;
+      transform: translateX(50%);
+    }
+    .step-number {
+      font-size: 48px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="process-container">
+
+  <div class="step-card step-1">
+    <span class="step-number">01</span>
+    <div class="step-icon">📋</div>
+    <span class="step-tag">Étape 1</span>
+    <div class="step-title">Demande initiale</div>
+    <div class="step-description">
+      Le pilote soumet sa demande d'inscription au Comité Achat Local via le formulaire en ligne. Il renseigne l'objet, le créneau souhaité et les intervenants.
+    </div>
+  </div>
+
+  <div class="step-card step-2">
+    <span class="step-number">02</span>
+    <div class="step-icon">✅</div>
+    <span class="step-tag">Étape 2</span>
+    <div class="step-title">Validation</div>
+    <div class="step-description">
+      Le président du CAL examine la demande et valide ou refuse l'inscription. Une notification automatique est envoyée au pilote avec la décision.
+    </div>
+  </div>
+
+  <div class="step-card step-3">
+    <span class="step-number">03</span>
+    <div class="step-icon">📎</div>
+    <span class="step-tag">Étape 3</span>
+    <div class="step-title">Dépôt du support</div>
+    <div class="step-description">
+      Le pilote dépose son support de présentation dans la bibliothèque dédiée, au minimum 5 jours avant la date du comité. Une relance automatique est envoyée si nécessaire.
+    </div>
+  </div>
+
+  <div class="step-card step-4">
+    <span class="step-number">04</span>
+    <div class="step-icon">🎤</div>
+    <span class="step-tag">Étape 4</span>
+    <div class="step-title">Présentation au CAL</div>
+    <div class="step-description">
+      Le pilote présente son sujet lors du comité, pendant le créneau attribué. Les membres du CAL examinent et discutent de la demande.
+    </div>
+  </div>
+
+  <div class="step-card step-5">
+    <span class="step-number">05</span>
+    <div class="step-icon">📄</div>
+    <span class="step-tag">Étape 5</span>
+    <div class="step-title">Compte rendu</div>
+    <div class="step-description">
+      Le compte rendu de la décision est rédigé et transmis automatiquement au pilote et à l'acheteur concerné, avec les actions à mener.
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
